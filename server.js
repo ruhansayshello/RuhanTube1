@@ -383,11 +383,15 @@ app.get('/my-feed', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
+  const displayURL = process.env.REPLIT_DEV_DOMAIN 
+    ? `https://${process.env.REPLIT_DEV_DOMAIN}` 
+    : (process.env.BACK4APP_URL || `http://localhost:${PORT}`);
+
   console.log('--------------------------------------');
   console.log('  RuhanTube Backend Running!');
-  console.log(`  URL: http://localhost:${PORT}`);
-  console.log('  Environment: antiX Linux (3GB RAM)');
+  console.log(`  URL: ${displayURL}`);
+  console.log('  Environment: ' + (process.env.PORT ? 'Cloud Container' : 'antiX Linux (3GB RAM)'));
   console.log('  Google Auth: ' + authStatus);
   console.log('--------------------------------------');
 });

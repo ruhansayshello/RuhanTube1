@@ -9,3 +9,10 @@ COPY . .
 EXPOSE 7860
 ENV PORT=7860
 CMD ["node", "server.js"]
+# ... (rest of your Dockerfile from before)
+
+# Give the script permission to run
+RUN chmod +x start.sh
+
+# The command to start the app
+CMD ["./start.sh"]
