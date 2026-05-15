@@ -1,6 +1,9 @@
 const { spawn, execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const ytdlpPath = process.env.NODE_ENV === 'production' 
+  ? path.join(__dirname, 'bin', 'yt-dlp') 
+  : 'yt-dlp';
 
 const YT_DLP_PATHS = [
   '/usr/local/bin/yt-dlp',
