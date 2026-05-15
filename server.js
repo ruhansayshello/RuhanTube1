@@ -10,6 +10,7 @@ const scraper = require('./scraper');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const ytdlpPath = process.env.NODE_ENV === 'production' ? path.join(__dirname, 'bin', 'yt-dlp') : 'yt-dlp';
 const SUBS_FILE = path.join(__dirname, 'subs.json');
 const USERS_FILE = path.join(__dirname, 'users.json');
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
